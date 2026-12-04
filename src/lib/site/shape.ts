@@ -71,3 +71,18 @@ export function safeUrl(url: string, fallback = "#") {
   if (/^(https?:|mailto:|tel:)/i.test(u)) return u;
   return fallback;
 }
+
+// Text in the dashboard can say {year} and {nextYear}; the public website
+// shows the current ones, e.g. "Booking for {year}/{nextYear}" → "Booking for 2026/2027".
+export function fillYears<T>(value: T, now = new Date()): T {
+  const year = now.getFullYear();
+  const walk = (v: unknown): unknown => {
+    if (typeof v === "string") return v.replaceAll("{year}", String(year)).replaceAll("{nextYear}", String(year + 1));
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object" && !(v instanceof Date)) {
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    }
+    return v;
+  };
+  return walk(value) as T;
+}

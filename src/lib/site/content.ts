@@ -32,41 +32,35 @@ export const defaultSiteContent = {
   },
 
   contact: {
-    whatsapp: "+963 933 789012",
-    phones: "+963 11 223 4900 / +963 944 123456",
-    email: "concierge@syrianlocalguides.com",
-    partnershipsEmail: "partnerships@syrianlocalguides.com",
+    whatsapp: "+963 992 578 564",
+    phones: "+963 992 578 564",
+    email: "",
+    partnershipsEmail: "",
     offices: [
       {
         icon: "location_city",
-        title: "Damascus HQ",
-        address: "Bab Sharqi (Eastern Gate), Straight Street, Old City Heritage District",
+        title: "Damascus Office",
+        address: "Damascus - Althawra Street",
         hours: "Open Daily: 08:30 – 19:00",
-      },
-      {
-        icon: "domain",
-        title: "Aleppo Office",
-        address: "Al-Jamiliyah Quarter, adjacent to Baron Street & National Museum",
-        hours: "Open Sat–Thu: 09:00 – 17:30",
       },
     ],
   },
 
   footer: {
     about:
-      "Curating distinguished expeditions, archaeological surveys, and authentic cultural hospitality throughout Damascus, Aleppo, Palmyra, Bosra, and the Mediterranean littoral.",
+      "Unforgettable journeys, tailor-made tours, and authentic cultural experiences across Damascus, Aleppo, Palmyra, Bosra, and the Mediterranean coast.",
     badges: [
       { icon: "verified", text: "Ministry of Tourism Licensed" },
       { icon: "shield", text: "VIP & Diplomatic Protocol" },
     ],
     linksTitle: "Quick Links",
     links: [
-      { label: "Home Overview", href: "/" },
-      { label: "Our Historians & Guides", href: "/about" },
-      { label: "Curated Tour Itineraries", href: "/tours" },
-      { label: "Heritage Dispatch & Blog", href: "/blog" },
-      { label: "Travel Advisory & FAQ", href: "/contact#faq" },
-      { label: "Custom Inquiries", href: "/contact" },
+      { label: "Home", href: "/" },
+      { label: "Our Guides", href: "/guide" },
+      { label: "Tour Packages & Itineraries", href: "/tours" },
+      { label: "Travel Blog & Stories", href: "/blog" },
+      { label: "Travel Tips & FAQ", href: "/contact#faq" },
+      { label: "Plan a Custom Trip", href: "/contact" },
     ],
     officesTitle: "Regional Offices",
     newsletterTitle: "The Levant Dispatch",
@@ -75,7 +69,7 @@ export const defaultSiteContent = {
     newsletterPlaceholder: "Enter your diplomatic or personal email",
     newsletterButton: "Subscribe to Dispatch",
     copyright:
-      "© 2025 Syria Guide Tours. Registered & Licensed under Syrian Ministry of Tourism. All rights reserved.",
+      "© {year} Syria Guide Tours. Registered & Licensed under Syrian Ministry of Tourism. All rights reserved.",
     bottomLinks: [
       { label: "Safety & Protocol", href: "/about#safety" },
       { label: "Visa Facilitation", href: "/contact#faq" },
@@ -87,7 +81,7 @@ export const defaultSiteContent = {
     hero: {
       image: img("02"),
       badge: "Ministry of Tourism Licensed Guides",
-      status: "2025–2026 Expeditions Booking Now",
+      status: "{year}–{nextYear} Expeditions Booking Now",
       kicker: "The Cradle of Timeless Civilizations",
       title: "Reopening the Cradle of Civilizations with Syrian Warmth & Resilience.",
       text: "Curated private and small-group cultural expeditions led by certified Syrian tour guides, historians, and local scholars. Connecting international travelers, cultural delegations, and expatriates to the living soul of Syria.",
@@ -405,7 +399,7 @@ export const defaultSiteContent = {
   guide: {
     hero: {
       eyebrow: "OUR ACCREDITED TEAM & FOUNDER",
-      status: "Status: Available for 2025/2026 Expeditions • Certified by Syrian Ministry of Tourism",
+      status: "Status: Available for {year}/{nextYear} Expeditions • Certified by Syrian Ministry of Tourism",
       title: "Explore Syria with Certified Local Experts",
       text: "Syria Guide Tours connects you with passionate, licensed professionals who bring history to life and ensure your journey is safe and unforgettable.",
       primary: "Book your next tour with us!",
@@ -501,7 +495,7 @@ export const defaultSiteContent = {
 
   contactPage: {
     hero: {
-      status: "2025/2026 Expeditions Booking Window Active",
+      status: "{year}/{nextYear} Expeditions Booking Window Active",
       eyebrow: "Concierge & Visa Advisory Desk",
       title: "Plan Your Journey to the Cradle of Civilization",
      

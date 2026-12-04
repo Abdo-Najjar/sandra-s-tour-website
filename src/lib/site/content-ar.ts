@@ -27,28 +27,22 @@ export const defaultSiteContentAr: SiteContent = {
   },
 
   contact: {
-    whatsapp: "+963 933 789012",
-    phones: "+963 11 223 4900 / +963 944 123456",
-    email: "concierge@syrianlocalguides.com",
-    partnershipsEmail: "partnerships@syrianlocalguides.com",
+    whatsapp: "+963 992 578 564",
+    phones: "+963 992 578 564",
+    email: "",
+    partnershipsEmail: "",
     offices: [
       {
         icon: "location_city",
-        title: "المكتب الرئيسي - دمشق",
-        address: "باب شرقي، الشارع المستقيم، دمشق القديمة",
+        title: "مكتب دمشق",
+        address: "دمشق - شارع الثورة",
         hours: "يومياً: 08:30 – 19:00",
-      },
-      {
-        icon: "domain",
-        title: "مكتب حلب",
-        address: "حي الجميلية، بجوار شارع بارون والمتحف الوطني",
-        hours: "السبت – الخميس: 09:00 – 17:30",
       },
     ],
   },
 
   footer: {
-    about: "ننظّم رحلات مميزة وجولات أثرية وتجارب ضيافة أصيلة في دمشق وحلب وتدمر وبصرى والساحل السوري.",
+    about: "رحلات لا تُنسى، وجولات مصمّمة على مقاسك، وتجارب ثقافية أصيلة في دمشق وحلب وتدمر وبصرى والساحل السوري.",
     badges: [
       { icon: "verified", text: "مرخّصون من وزارة السياحة" },
       { icon: "shield", text: "بروتوكول VIP ودبلوماسي" },
@@ -56,18 +50,18 @@ export const defaultSiteContentAr: SiteContent = {
     linksTitle: "روابط سريعة",
     links: [
       { label: "الرئيسية", href: "/" },
-      { label: "مؤرخونا ومرشدونا", href: "/about" },
-      { label: "برامج الجولات", href: "/tours" },
-      { label: "المدونة", href: "/blog" },
-      { label: "إرشادات السفر والأسئلة الشائعة", href: "/contact#faq" },
-      { label: "طلبات خاصة", href: "/contact" },
+      { label: "مرشدونا", href: "/guide" },
+      { label: "الجولات والبرامج السياحية", href: "/tours" },
+      { label: "مدونة السفر والقصص", href: "/blog" },
+      { label: "نصائح السفر والأسئلة الشائعة", href: "/contact#faq" },
+      { label: "خطّط رحلتك الخاصة", href: "/contact" },
     ],
     officesTitle: "مكاتبنا",
     newsletterTitle: "نشرة بلاد الشام",
     newsletterText: "احصل على نشرات ثقافية موسمية، وتحديثات التأشيرات، والمسارات الأثرية المفتتحة حديثاً.",
     newsletterPlaceholder: "أدخل بريدك الإلكتروني",
     newsletterButton: "اشترك في النشرة",
-    copyright: "© 2025 Syria Guide Tours. مسجّلون ومرخّصون من وزارة السياحة السورية. جميع الحقوق محفوظة.",
+    copyright: "© {year} Syria Guide Tours. مسجّلون ومرخّصون من وزارة السياحة السورية. جميع الحقوق محفوظة.",
     bottomLinks: [
       { label: "السلامة والبروتوكول", href: "/about#safety" },
       { label: "تسهيل التأشيرات", href: "/contact#faq" },
@@ -79,7 +73,7 @@ export const defaultSiteContentAr: SiteContent = {
     hero: {
       image: img("02"),
       badge: "مرشدون مرخّصون من وزارة السياحة",
-      status: "الحجز مفتوح لرحلات 2025–2026",
+      status: "الحجز مفتوح لرحلات {year}–{nextYear}",
       kicker: "مهد الحضارات الخالدة",
       title: "نعيد فتح أبواب مهد الحضارات بدفء السوريين وصمودهم.",
       text: "رحلات ثقافية خاصة وبمجموعات صغيرة بقيادة مرشدين سياحيين ومؤرخين وباحثين سوريين معتمدين، تصل المسافرين والوفود الثقافية والمغتربين بروح سوريا الحية.",
@@ -395,7 +389,7 @@ export const defaultSiteContentAr: SiteContent = {
   guide: {
     hero: {
       eyebrow: "فريقنا المعتمد ومؤسِّسته",
-      status: "متاحة لرحلات 2025/2026 • معتمدة من وزارة السياحة السورية",
+      status: "متاحة لرحلات {year}/{nextYear} • معتمدة من وزارة السياحة السورية",
       title: "استكشف سوريا مع خبراء محليين معتمدين",
       text: "تصلك Syria Guide Tours بمحترفين شغوفين ومرخّصين يُحيون التاريخ أمامك، ويضمنون أن تكون رحلتك آمنة ولا تُنسى.",
       primary: "احجز جولتك القادمة معنا!",
@@ -491,7 +485,7 @@ export const defaultSiteContentAr: SiteContent = {
 
   contactPage: {
     hero: {
-      status: "الحجز مفتوح لرحلات 2025/2026",
+      status: "الحجز مفتوح لرحلات {year}/{nextYear}",
       eyebrow: "مكتب الاستقبال وإرشادات التأشيرة",
       title: "خطط لرحلتك إلى مهد الحضارات",
       text: "سواء كنت قادماً لبحث خاص، أو إقامة طويلة، أو رحلة خاصة مصممة حول اهتماماتك الشخصية. يتولى فريقنا المحلي المرخّص كل أوراق التأشيرة والترتيبات، ليضمن لك رحلة آمنة وسلسة ومرحِّبة.",

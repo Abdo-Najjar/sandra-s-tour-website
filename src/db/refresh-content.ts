@@ -91,7 +91,18 @@ async function main() {
     postCount++;
   }
 
-  // 3c. Terms page
+  // 3c. Season years in all articles become {year}/{nextYear}, so they stay current.
+  const allPosts = await db.select({ id: posts.id, title: posts.title, excerpt: posts.excerpt, body: posts.body }).from(posts);
+  const toTokens = <T,>(v: T): T =>
+    JSON.parse(JSON.stringify(v ?? null).replace(/2025([/–-])2026/g, "{year}$1{nextYear}")) as T;
+  for (const p of allPosts) {
+    const next = { title: toTokens(p.title), excerpt: toTokens(p.excerpt), body: toTokens(p.body) };
+    if (JSON.stringify(next) !== JSON.stringify({ title: p.title, excerpt: p.excerpt, body: p.body })) {
+      await db.update(posts).set(next).where(eq(posts.id, p.id));
+    }
+  }
+
+  // 3d. Terms page
   const terms = await db.query.pages.findFirst({ where: eq(pages.slug, "terms") });
   if (terms) {
     const keep = (v: unknown, ar: string) => ({ ...trText(v), ar: trText(v).ar.trim() || ar });

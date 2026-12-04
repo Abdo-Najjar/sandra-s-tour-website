@@ -116,13 +116,15 @@ export default async function ContactPage() {
                 </span>
                 <Icon name="chevron_right" />
               </a>
-              <a href={`mailto:${contact.email}`} className="mt-space-sm flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-space-md hover:bg-white/10">
-                <Icon name="mail" className="text-antique-gold" />
-                <span>
-                  <span className="block text-label-md text-surface-container-high">{page.assist.emailTitle}</span>
-                  <span className="text-body-sm font-semibold break-all">{contact.email}</span>
-                </span>
-              </a>
+              {contact.email && (
+                <a href={`mailto:${contact.email}`} className="mt-space-sm flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-space-md hover:bg-white/10">
+                  <Icon name="mail" className="text-antique-gold" />
+                  <span>
+                    <span className="block text-label-md text-surface-container-high">{page.assist.emailTitle}</span>
+                    <span className="text-body-sm font-semibold break-all">{contact.email}</span>
+                  </span>
+                </a>
+              )}
             </div>
 
             <div className="rounded-2xl border border-surface-container-high bg-surface-container-lowest p-space-lg">
@@ -209,10 +211,12 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ul>
-              <a href={`mailto:${contact.partnershipsEmail}`} className="mt-space-lg inline-flex items-center gap-2 text-label-lg font-semibold text-primary hover:text-antique-gold-dark">
-                <Icon name="mail" className="text-antique-gold" />
-                {contact.partnershipsEmail}
-              </a>
+              {contact.partnershipsEmail && (
+                <a href={`mailto:${contact.partnershipsEmail}`} className="mt-space-lg inline-flex items-center gap-2 text-label-lg font-semibold text-primary hover:text-antique-gold-dark">
+                  <Icon name="mail" className="text-antique-gold" />
+                  {contact.partnershipsEmail}
+                </a>
+              )}
             </div>
             <div className="rounded-2xl border border-antique-gold/20 bg-surface-container-lowest p-space-lg shadow-xl md:p-space-xl">
               <h3 className="font-display text-headline-md text-primary">{page.partnership.formTitle}</h3>

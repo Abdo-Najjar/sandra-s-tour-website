@@ -569,7 +569,7 @@ Enter the Valley of the Tombs at exactly 4:30 PM in late autumn. The golden hour
 
 Following the assassination of her husband Odaenathus in 267 CE, Queen Septimia Zenobia seized control of the Palmyrene Empire as regent for her young son. In a rapid campaign that stunned Rome, her cavalry annexed Syria, Palestine, and Egypt before she minted coins bearing her own likeness as Augusta. Though Aurelian captured the city in 272 CE, Zenobia cemented Palmyra as an eternal emblem of Levantine fortitude.
 
-## Traveler Advisory: Logistics & Permits (2025/2026)
+## Traveler Advisory: Logistics & Permits ({year}/{nextYear})
 
 - **Ministry security manifest:** visitors must travel with an accredited guide on an authorized tour company manifest.
 - **Route from Damascus:** about 3.5 hours by private 4x4 via Al-Qaryatayn.
@@ -645,7 +645,7 @@ The castle is concentric: an outer wall with round towers, a moat fed by an aque
   },
   {
     slug: "first-time-in-syria",
-    title: "First Time in Syria: Clearances, Visas, Currency & Practical Etiquette for 2025/2026",
+    title: "First Time in Syria: Clearances, Visas, Currency & Practical Etiquette for {year}/{nextYear}",
     category: "Traveler Field Guides & Advice",
     excerpt:
       "Clear, updated guidance on obtaining the Syrian security clearance, border crossing from Beirut or Amman, banking practicalities, and local guest customs.",
