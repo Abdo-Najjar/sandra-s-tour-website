@@ -7,12 +7,14 @@ import { safeUrl } from "@/lib/site/shape";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang } = await getUi();
-  const { about } = await getSite(lang);
-  return { title: about.hero.title, description: about.hero.text1 };
+  const { about, general } = await getSite(lang);
+  // "About Syria Guide Tours" already names the site, so skip the " | Syria Guide Tours" ending.
+  const title = about.hero.title.includes(general.name) ? { absolute: about.hero.title } : about.hero.title;
+  return { title, description: about.hero.text1 };
 }
 
 export default async function AboutPage() {
-  const { lang, t } = await getUi();
+  const { lang } = await getUi();
   const site = await getSite(lang);
   const { about, general } = site;
   const { purpose } = about;
@@ -111,84 +113,29 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      {/* Founder */}
+      {/* Founder: a short card; her full profile lives on the guide page */}
       <section className="py-space-3xl">
-        <Container className="grid items-center gap-space-2xl lg:grid-cols-12">
-          <div className="relative lg:col-span-5">
-            <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-antique-gold/25 shadow-xl">
+        <Container>
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-space-lg rounded-2xl border border-surface-container-high bg-surface-container-lowest p-space-lg text-center shadow-sm sm:flex-row sm:text-start md:p-space-xl">
+            <div className="size-36 shrink-0 overflow-hidden rounded-full border-2 border-antique-gold/40 shadow-md md:size-44">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={safeUrl(about.founder.image, "")} alt={about.founder.title} loading="lazy" className="size-full object-cover" />
             </div>
-            <span className="absolute -bottom-4 start-6 inline-flex items-center gap-1.5 rounded-full border border-antique-gold/40 bg-primary px-4 py-2 text-label-md text-white shadow-lg">
-              <Icon name="verified" className="text-[18px] text-antique-gold" />
-              {about.founder.badge}
-            </span>
-          </div>
-          <div className="lg:col-span-7">
-            <Eyebrow>{about.founder.eyebrow}</Eyebrow>
-            <SectionTitle>{about.founder.title}</SectionTitle>
-            <div className="mt-space-md flex flex-wrap gap-2">
-              {about.founder.creds.map((c) => (
-                <span key={c.text} className="inline-flex items-center gap-1.5 rounded-full bg-surface-container px-3 py-1.5 text-label-md text-primary">
-                  <Icon name={c.icon} className="text-[16px] text-antique-gold-dark" />
-                  {c.text}
-                </span>
-              ))}
+            <div>
+              <Eyebrow icon="verified">{about.founder.eyebrow}</Eyebrow>
+              <SectionTitle>{about.founder.title}</SectionTitle>
+              {about.founder.text && <p className="mt-space-sm text-body-md text-on-surface-variant">{about.founder.text}</p>}
+              <Link
+                href="/guide"
+                className="mt-space-md inline-flex items-center gap-2 rounded-lg border border-antique-gold/40 bg-primary px-space-lg py-3 text-label-lg text-white shadow-md hover:bg-primary-light"
+              >
+                {about.founder.button}
+                <Icon name="arrow_forward" className="text-[18px] text-antique-gold" />
+              </Link>
             </div>
-            <blockquote className="mt-space-lg font-display text-headline-md text-primary italic">&ldquo;{about.founder.quote}&rdquo;</blockquote>
-            <div className="mt-space-md space-y-space-md text-body-md text-on-surface-variant">
-              {about.founder.paragraphs.map((p, i) => (
-                <p key={i}>{p.text}</p>
-              ))}
-            </div>
-            <Link
-              href="/guide"
-              className="mt-space-lg inline-flex items-center gap-2 rounded-lg border border-antique-gold/40 bg-primary px-space-lg py-3 text-label-lg text-white shadow-md hover:bg-primary-light"
-            >
-              {about.founder.button}
-              <Icon name="arrow_forward" className="text-[18px] text-antique-gold" />
-            </Link>
           </div>
         </Container>
       </section>
-
-      {/* Team */}
-      {about.team.members.length > 0 && (
-        <section id="team" className="bg-surface-container py-space-3xl">
-          <Container>
-            <div className="mb-space-2xl max-w-2xl">
-              <Eyebrow icon="school">{about.team.eyebrow}</Eyebrow>
-              <SectionTitle>{about.team.title}</SectionTitle>
-              <p className="mt-2 text-body-lead text-on-surface-variant">{about.team.text}</p>
-            </div>
-            <div className="grid gap-space-lg sm:grid-cols-2 lg:grid-cols-4">
-              {about.team.members.map((m) => (
-                <article key={m.name} className="flex flex-col overflow-hidden rounded-xl border border-surface-container-high bg-surface-container-lowest shadow-sm">
-                  <div className="aspect-[4/5] overflow-hidden bg-surface-container-high">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={safeUrl(m.image, "")} alt={m.name} loading="lazy" className="size-full object-cover" />
-                  </div>
-                  <div className="flex flex-1 flex-col p-space-md">
-                    <span className="text-label-md font-semibold tracking-wider text-antique-gold-dark uppercase">{m.field}</span>
-                    <h3 className="mt-1 font-display text-headline-sm text-primary">{m.name}</h3>
-                    <p className="mt-2 text-body-sm text-on-surface-variant">{m.bio}</p>
-                    <dl className="mt-auto grid grid-cols-2 gap-2 border-t border-surface-container-high pt-space-sm text-label-md">
-                      <div>
-                        <dt className="text-outline">{t.languages}</dt>
-                        <dd className="font-semibold text-primary">{m.languages}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-outline">{t.experience}</dt>
-                        <dd className="font-semibold text-primary">{m.experience}</dd>
-                      </div>
-                    </dl>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
 
       {/* Accreditations */}
       <section className="py-space-3xl">

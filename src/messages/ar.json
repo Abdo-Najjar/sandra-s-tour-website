@@ -437,6 +437,8 @@
     "This email is already in use": "هذا البريد مستخدم مسبقاً",
     "Unknown section": "قسم غير معروف",
     "Couldn't read the form data": "تعذر قراءة البيانات",
+    "WhatsApp, phone numbers and emails are the same on both websites: saving them here updates both.": "رقم الواتساب وأرقام الهاتف والبريد الإلكتروني واحدة في الموقعين: حفظها هنا يحدّث الموقعين معاً.",
+    "Write {year} or {nextYear} in any text to show the current year or the next one.": "اكتب {year} أو {nextYear} في أي نص ليظهر مكانها العام الحالي أو العام القادم.",
     "Enter the tour name": "اكتب اسم الجولة",
     "The price isn't valid": "السعر غير صحيح",
     "Days must be between 1 and 365": "عدد الأيام يجب أن يكون بين 1 و 365",

@@ -18,7 +18,7 @@ import {
 import { authorize } from "@/lib/auth";
 import { getT } from "@/lib/admin/lang";
 import type { ActionState } from "@/lib/actions";
-import { defaultContent, defaultSiteContent, SITE_ROW_ID, siteDataBoth, type SiteSection } from "./content";
+import { withSharedContact, defaultContent, defaultSiteContent, SITE_ROW_ID, siteDataBoth, type SiteSection } from "./content";
 import { isLang, type Lang } from "./i18n";
 import { TAGS } from "./data";
 import { conform, slugify } from "./shape";
@@ -75,6 +75,11 @@ export async function saveSiteSection(section: SiteSection, lang: Lang, _: Actio
   const row = await db.query.site.findFirst({ where: eq(site.id, id) });
   const both = siteDataBoth(row?.data);
   const next = { ...both, [lang]: { ...both[lang], [section]: conform(value, defaultContent(lang)[section]) } };
+  // Phone numbers and emails are shared: saving them in one language updates both.
+  if (section === "contact") {
+    const other = lang === "en" ? "ar" : "en";
+    next[other] = withSharedContact(next[other], next[lang]);
+  }
 
   await db
     .insert(site)

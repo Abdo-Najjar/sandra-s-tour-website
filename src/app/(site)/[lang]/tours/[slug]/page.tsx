@@ -68,7 +68,7 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
   const related = allTours.filter((x) => x.id !== tour.id).slice(0, 3);
   const whatsapp = whatsappLink(site.contact.whatsapp, t.tourWhatsapp(tour.title));
   const [main, ...rest] = d.gallery.length ? d.gallery : [{ image: tour.image, kicker: "", title: tour.title, text: "" }];
-  const guide = site.about.founder;
+  const guide = site.guide.profile;
 
   return (
     <>
@@ -297,16 +297,16 @@ export default async function TourPage({ params }: PageProps<"/[lang]/tours/[slu
               <div className="flex flex-col items-center gap-space-lg md:flex-row">
                 <div className="size-40 shrink-0 overflow-hidden rounded-full shadow-md md:size-48">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={safeUrl(site.guide.profile.image, "")} alt={site.guide.profile.name} loading="lazy" className="size-full object-cover" />
+                  <img src={safeUrl(guide.image, "")} alt={guide.name} loading="lazy" className="size-full object-cover" />
                 </div>
                 <div className="space-y-space-xs text-center md:text-start">
                   <div className="inline-flex items-center gap-2 rounded bg-secondary/10 px-2.5 py-0.5 text-label-sm font-semibold tracking-wider text-secondary uppercase">
                     <Icon name="school" className="text-[14px]" />
-                    {guide.badge}
+                    {guide.role}
                   </div>
-                  <h2 className={sectionTitle}>{site.guide.profile.name}</h2>
-                  <p className="text-body-md font-medium text-secondary">{site.guide.profile.credentials}</p>
-                  <p className="text-body-md text-on-surface-variant">{guide.paragraphs[0]?.text}</p>
+                  <h2 className={sectionTitle}>{guide.name}</h2>
+                  <p className="text-body-md font-medium text-secondary">{guide.credentials}</p>
+                  <p className="text-body-md text-on-surface-variant">{guide.about[0]?.text}</p>
                   <Link href="/guide" className="inline-flex items-center gap-1 pt-1 text-label-md font-semibold text-primary underline underline-offset-4">
                     {t.meetGuide} <Icon name="arrow_forward" className="text-[16px]" />
                   </Link>

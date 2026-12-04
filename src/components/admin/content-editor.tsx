@@ -28,9 +28,15 @@ const EN_WORDS: Record<string, string> = {
 };
 
 // "seoTitle" -> "SEO title" / "عنوان محركات البحث"; a trailing "Ar" marks the Arabic copy.
-export function labelFor(key: string, lang: AdminLang = "en") {
+export function labelFor(key: string, lang: AdminLang = "en"): string {
   const isAr = /Ar$/.test(key) && key !== "Ar";
-  const base = isAr ? key.slice(0, -2) : key;
+  const full = isAr ? key.slice(0, -2) : key;
+  const num = full.match(/^(.*?[a-z])(\d+)$/);
+  if (num) {
+    const label = `${labelFor(num[1], lang)} ${num[2]}`;
+    return isAr ? `${label} (${lang === "en" ? "Arabic" : WORDS.arabic})` : label;
+  }
+  const base = full;
   const words = base.split(/(?=[A-Z])/).map((w) => w.toLowerCase());
   if (lang === "en") {
     const text = words.map((w) => EN_WORDS[w] ?? w).join(" ");

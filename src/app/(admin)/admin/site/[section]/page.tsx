@@ -57,6 +57,11 @@ async function SectionContent({
           </Link>
         ))}
       </div>
+      <p className="mb-4 text-sm text-muted">
+        {meta.key === "contact"
+          ? t("WhatsApp, phone numbers and emails are the same on both websites: saving them here updates both.")
+          : t("Write {year} or {nextYear} in any text to show the current year or the next one.")}
+      </p>
       <SectionForm
         key={lang}
         section={meta.key}

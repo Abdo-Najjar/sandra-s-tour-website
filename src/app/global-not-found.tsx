@@ -4,7 +4,7 @@ import { EB_Garamond } from "next/font/google";
 
 const garamond = EB_Garamond({ subsets: ["latin"] });
 
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found | الصفحة غير موجودة", robots: { index: false } };
 
 // 404 for URLs that match no route at all (the app has two root layouts).
 export default function GlobalNotFound() {
@@ -21,6 +21,14 @@ export default function GlobalNotFound() {
           <Link href="/" style={{ display: "inline-block", marginTop: 16, background: "#15243d", color: "#fff", padding: "12px 24px", borderRadius: 8, fontFamily: "system-ui, sans-serif", textDecoration: "none" }}>
             Back to Home
           </Link>
+          {/* The visitor's language isn't known here, so the page says it in both. */}
+          <div dir="rtl" lang="ar" style={{ marginTop: 40, paddingTop: 24, borderTop: "1px solid #e5e0d6", fontFamily: "system-ui, sans-serif" }}>
+            <h2 style={{ fontSize: 28, margin: "0 0 8px" }}>هذا المسار ليس على خريطتنا</h2>
+            <p style={{ color: "#495260" }}>الصفحة التي تبحث عنها نُقلت أو لم تعد موجودة.</p>
+            <Link href="/ar" style={{ display: "inline-block", marginTop: 8, color: "#15243d", fontWeight: 600 }}>
+              العودة إلى الرئيسية
+            </Link>
+          </div>
         </main>
       </body>
     </html>

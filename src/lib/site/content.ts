@@ -24,7 +24,7 @@ export const defaultSiteContent = {
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
       { label: "Tours", href: "/tours" },
-      { label: "Our Guide", href: "/guide" },
+      { label: "Our Guides", href: "/guide" },
       { label: "Blog", href: "/blog" },
       { label: "FAQ", href: "/contact#faq" },
       { label: "Contact & Booking", href: "/contact" },
@@ -332,32 +332,10 @@ export const defaultSiteContent = {
     },
     founder: {
       image: "/site/sandra.jpg",
-      badge: "Founder & Lead Tour Guide",
       eyebrow: "Founder & Lead Guide",
       title: "Meet Sandra | Founder & Lead Tour Guide",
-      creds: [
-        { icon: "school", text: "Faculty of Tourism, Damascus University" },
-        { icon: "badge", text: "Licensed Tour Guide" },
-        { icon: "location_on", text: "Damascus Base" },
-      ],
-      quote: "Hi, I’m Sandra. A Syrian tour guide and tour operator in my twenties who is deeply in love with history and heritage!",
-      paragraphs: [
-        { text: "My passion for travel led me to graduate from the Faculty of Tourism at Damascus University. With years of hands-on experience organizing trips and guiding travelers from whole the world, I specialize in creating seamless, authentic journeys across Syria." },
-        { text: "To me, tourism is more than a job; it’s a way to bridge cultures and turn international travelers into lifelong friends. I don't just show you ancient monuments and dates, I introduce you to the living soul of Syria, from our rich history to our incredible local food and warm communities." },
-        { text: "Think of me not just as your official guide, but as your passionate local friend. I can’t wait to welcome you and show you the beauty of Syria through my eyes!" },
-      ],
-      button: "Plan a Trip with Sandra",
-    },
-    team: {
-      eyebrow: "Academic Leadership",
-      title: "Meet Our Senior Guides & Researchers",
-      text: "Not general tour escorts, but esteemed scholars, field researchers, and cultural figures who have dedicated decades to the preservation of Syrian antiquities.",
-      members: [
-        { image: img("62"), field: "Archaeology & Epigraphy", name: "Dr. Tariq Al-Husseini", bio: "Former Professor of Classical Archaeology at Damascus University. Spent 28 years surveying the Roman Decumanus, Bosra’s basalt theatre, and Late Antique mosaics.", languages: "EN • AR • DE", experience: "28+ Years" },
-        { image: img("63"), field: "Levantine Art & Architecture", name: "Nour Shammas", bio: "Sorbonne-educated specialist in Mamluk and Ottoman civic architecture. Renowned for unlocking private historical palatial courtyards and archival collections throughout Damascus.", languages: "EN • FR • AR", experience: "16 Years" },
-        { image: img("64"), field: "Conservation Architect", name: "Rami Kabbani", bio: "Lead restoration consultant for northern Syrian citadels and the reconstructed Souq Al-Saqatiyya in Aleppo. Expert on defensive medieval fortifications and masonry chemistry.", languages: "EN • AR • IT", experience: "21 Years" },
-        { image: img("65"), field: "Cultural Anthropology", name: "Layla Mansour", bio: "Specialized in the living heritage of Syrian mountain villages, western Aramaic preservation in the Qalamoun range, and traditional artisanal culinary practices.", languages: "EN • AR • ES", experience: "14 Years" },
-      ],
+      text: "Sandra founded Syria Guide Tours and leads many of our journeys herself. Read her story, languages and credentials on her guide page.",
+      button: "Meet Sandra",
     },
     accreditations: {
       eyebrow: "Institutional Credentials",
@@ -667,10 +645,20 @@ export function withDefaults(stored: unknown, lang: Lang = "en"): SiteContent {
   return conform(stored, defaultContent(lang));
 }
 
+// Numbers and emails are the same in every language; the English copy is the one used.
+export const SHARED_CONTACT = ["whatsapp", "phones", "email", "partnershipsEmail"] as const;
+
+export function withSharedContact(content: SiteContent, from: SiteContent): SiteContent {
+  const contact = { ...content.contact };
+  for (const k of SHARED_CONTACT) contact[k] = from.contact[k];
+  return { ...content, contact };
+}
+
 // One language's website text from the stored {en, ar} row.
 export function siteData(stored: unknown, lang: Lang): SiteContent {
   const o = stored && typeof stored === "object" ? (stored as Record<string, unknown>) : {};
-  return withDefaults(o[lang], lang);
+  const content = withDefaults(o[lang], lang);
+  return lang === "en" ? content : withSharedContact(content, withDefaults(o.en, "en"));
 }
 
 // Both languages, complete (the value written back to the row).
