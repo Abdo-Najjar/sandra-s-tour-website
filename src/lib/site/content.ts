@@ -212,8 +212,8 @@ export const defaultSiteContent = {
   tours: {
     hero: {
       badge: "Authorized Historical Itineraries",
-      title: "Unforgettable Journeys Across Syria",
-      text: "More than sightseeing – come experience Syria’s rich traditions, delicious local cuisine, and stunning landscapes with welcoming friends who make you feel right at home.",
+      title: "Discover Our Journeys Across Syria",
+      text: "Explore Syria’s breathtaking spots and vibrant streets with our passionate local experts. We handle all the logistics so you can focus entirely on creating epic stories and lifelong memories.",
       statValue: "100%",
       statLabel: "Warm Syrian Hospitality",
     },
@@ -325,8 +325,8 @@ export const defaultSiteContent = {
       },
       mission: {
         kicker: "Our Commitment",
-        title: "Our Mission",
-        text: "Our mission is to deliver unforgettable, authentic, and immersive travel experiences for foreign tourists visiting Syria. We go beyond the standard sightseeing loops by weaving together expert historical storytelling, rich culinary journeys, and meaningful, first-hand interactions with local communities. We are here to guide you through our history, immerse you in our culture, and help you live the real Syrian experience alongside the people who call it home.",
+        title: "Our Mission: Real Experiences to Live and Feel",
+        text: "Our goal is to give you the trip of a lifetime in Syria—an authentic and unforgettable journey. We don’t do traditional, repetitive tours. Instead, we bring you closer to Syria through three things: fascinating history stories shared by our experts, tasting our delicious local food, and connecting directly with our warm, friendly people. We are here to guide you through our history, welcome you into our culture, and help you live the true Syrian experience exactly like locals do every day.",
         tag: "Authentic Storytelling & Living Heritage",
       },
       values: [
