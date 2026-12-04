@@ -81,33 +81,34 @@ export default async function GuidePage() {
         </Container>
       </section>
 
-      {/* Profile */}
+      {/* Profile (Sandra's photo is already in the hero, so the card is text only) */}
       <section className="py-space-3xl">
         <Container>
           <Eyebrow>{profile.eyebrow}</Eyebrow>
-          <div className="mt-space-md grid overflow-hidden rounded-2xl border border-surface-container-high bg-surface-container-lowest shadow-xl lg:grid-cols-12">
-            <div className="relative min-h-[420px] lg:col-span-5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={safeUrl(profile.image, "")} alt={profile.name} className="absolute inset-0 size-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-basalt-charcoal/80 via-transparent to-transparent" />
-              <div className="absolute inset-x-4 bottom-4 rounded-xl border border-antique-gold/30 bg-primary/90 p-space-md text-white backdrop-blur-sm">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-label-md font-semibold">
-                    <Icon name="shield" className="text-[18px] text-antique-gold" />
-                    {profile.chip}
+          <div className="mt-space-md overflow-hidden rounded-2xl border border-surface-container-high bg-surface-container-lowest shadow-xl">
+            <div className="p-space-lg md:p-space-xl">
+              <div className="flex flex-wrap items-start justify-between gap-space-md">
+                <div>
+                  <span className="text-label-lg font-semibold tracking-wider text-antique-gold-dark uppercase">{profile.role}</span>
+                  <h2 className="mt-1 font-display text-headline-xl-mobile text-primary md:text-headline-xl">{profile.name}</h2>
+                  <span className="mt-1 inline-flex items-center gap-1 text-label-lg text-heritage-olive">
+                    <Icon name="award_star" className="text-[18px]" />
+                    {profile.title}
                   </span>
-                  <span className="rounded bg-antique-gold px-2 py-0.5 text-label-md">{profile.chipClass}</span>
                 </div>
-                <p className="mt-1 text-label-md text-surface-container-high">{profile.chipNote}</p>
+                {profile.chip && (
+                  <div className="rounded-xl border border-antique-gold/30 bg-primary px-space-md py-3 text-white">
+                    <div className="flex items-center gap-2">
+                      <span className="flex items-center gap-1.5 text-label-md font-semibold">
+                        <Icon name="shield" className="text-[18px] text-antique-gold" />
+                        {profile.chip}
+                      </span>
+                      {profile.chipClass && <span className="rounded bg-antique-gold px-2 py-0.5 text-label-md">{profile.chipClass}</span>}
+                    </div>
+                    {profile.chipNote && <p className="mt-1 text-label-md text-surface-container-high">{profile.chipNote}</p>}
+                  </div>
+                )}
               </div>
-            </div>
-            <div className="p-space-lg md:p-space-xl lg:col-span-7">
-              <span className="text-label-lg font-semibold tracking-wider text-antique-gold-dark uppercase">{profile.role}</span>
-              <h2 className="mt-1 font-display text-headline-xl-mobile text-primary md:text-headline-xl">{profile.name}</h2>
-              <span className="mt-1 inline-flex items-center gap-1 text-label-lg text-heritage-olive">
-                <Icon name="award_star" className="text-[18px]" />
-                {profile.title}
-              </span>
               <div className="mt-space-md grid gap-space-sm sm:grid-cols-2">
                 <div className="rounded-xl bg-surface-container p-space-md">
                   <span className="flex items-center gap-1 text-label-md text-outline">
